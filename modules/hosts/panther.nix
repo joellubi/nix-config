@@ -9,7 +9,6 @@ in
     modules = [
       darwin.pc
       darwin.joel
-      darwin.tailscale
       {
         networking.hostName = "panther";
 
