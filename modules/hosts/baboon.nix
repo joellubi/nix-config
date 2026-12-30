@@ -12,6 +12,7 @@ in
                         nixos.joel
                         nixos.tailscale
                         nixos.rex
+                        nixos.home-automation
                         {
                                 networking.hostName = "baboon";
 
