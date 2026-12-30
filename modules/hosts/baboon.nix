@@ -11,6 +11,7 @@ in
                         nixos.pc
                         nixos.joel
                         nixos.tailscale
+                        nixos.rex
                         {
                                 networking.hostName = "baboon";
 
@@ -62,6 +63,11 @@ in
                                 networking.firewall.interfaces.enp5s0.allowedTCPPorts = [ 22 ];
 
                                 system.stateVersion = "24.05";
+
+                                services.personalRex = {
+                                        enable = true;
+                                        userName = "joel";
+                                };
 
                                 # Home Manager.
                                 home-manager.useGlobalPkgs = true;
