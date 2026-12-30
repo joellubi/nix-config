@@ -14,6 +14,12 @@
       enableCompletion = true;
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
+      envExtra = ''
+        if [[ -d "$REX_BIN_DIR" ]]; then
+          typeset -U path
+          path=("$REX_BIN_DIR" $path)
+        fi
+      '';
       initContent = ''
         # Homebrew
         if [ -d "/opt/homebrew" ]; then
