@@ -11,6 +11,7 @@ in
       darwin.joel
       {
         networking.hostName = "panther";
+        services.openssh.enable = true;
 
         security.pam.services.sudo_local.touchIdAuth = true;
 
