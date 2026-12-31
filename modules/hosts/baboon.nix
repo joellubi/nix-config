@@ -60,9 +60,6 @@ in
                                 # OpenSSH daemon.
                                 services.openssh.enable = true;
 
-                                # Allow SSH on the wired LAN
-                                networking.firewall.interfaces.enp5s0.allowedTCPPorts = [ 22 ];
-
                                 system.stateVersion = "24.05";
 
                                 services.personalRex = {

@@ -41,5 +41,32 @@
           }
         ];
       };
+
+      services.home-assistant = {
+        enable = true;
+        extraComponents = [ "default_config" "mqtt" ];
+        openFirewall = true;
+        config = {
+          default_config = { };
+          homeassistant = {
+            unit_system = "us_customary";
+            time_zone = "America/New_York";
+          };
+          http.server_port = 8123;
+          recorder.purge_keep_days = 10;
+          automation = "!include automations.yaml";
+          script = "!include scripts.yaml";
+          scene = "!include scenes.yaml";
+        };
+      };
+
+      # Plain 'f' creates missing files without replacing UI-managed contents.
+      systemd.tmpfiles.rules = [
+        "f ${config.services.home-assistant.configDir}/automations.yaml 0600 hass hass - []"
+        "f ${config.services.home-assistant.configDir}/scripts.yaml 0600 hass hass - {}"
+        "f ${config.services.home-assistant.configDir}/scenes.yaml 0600 hass hass - []"
+      ];
+
+      systemd.services.home-assistant.after = [ "mosquitto.service" ];
     };
 }
