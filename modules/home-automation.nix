@@ -8,14 +8,14 @@
         "readwrite homeassistant/#"
       ];
       mqttSecret = key: {
-        sopsFile = ../mqtt-secrets.yaml;
-        inherit key;
+        sopsFile = ../secrets.yaml;
+        key = "mqtt/${key}";
         # Mosquitto reads root-owned secrets through systemd credentials.
         restartUnits = [ "mosquitto.service" ];
       };
       zigbeeSecret = key: {
-        sopsFile = ../zigbee-secrets.yaml;
-        inherit key;
+        sopsFile = ../secrets.yaml;
+        key = "zigbee/${key}";
         restartUnits = [ "zigbee2mqtt.service" ];
       };
     in
