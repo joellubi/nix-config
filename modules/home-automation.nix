@@ -65,7 +65,7 @@
 
       services.home-assistant = {
         enable = true;
-        extraComponents = [ "default_config" "mqtt" ];
+        extraComponents = [ "default_config" "mqtt" "lutron_caseta" ];
         openFirewall = true;
         config = {
           default_config = { };
