@@ -65,7 +65,7 @@
 
       services.home-assistant = {
         enable = true;
-        extraComponents = [ "default_config" "mqtt" "lutron_caseta" ];
+        extraComponents = [ "default_config" "mqtt" "lutron_caseta" "homekit" ];
         openFirewall = true;
         config = {
           default_config = { };
@@ -124,8 +124,10 @@
         };
       };
 
-      # Allow direct frontend access; authentication is not configured.
-      networking.firewall.allowedTCPPorts = [ 8080 ];
+      # Zigbee2MQTT frontend (no authentication) and the UI-managed HomeKit bridge.
+      networking.firewall.allowedTCPPorts = [ 8080 21064 ];
+      # HomeKit discovery via mDNS.
+      networking.firewall.allowedUDPPorts = [ 5353 ];
 
       systemd.services.zigbee2mqtt = {
         wants = [ "mosquitto.service" "network-online.target" ];
